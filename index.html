@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR — فروشگاه رسمی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap');
+:root{--bg:#080706;--card:#12100e;--gold:#c9a567;--text:#eee7db;--muted:#9d958b;--line:#29241e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Arial,sans-serif}
+a{text-decoration:none;color:inherit}button,input{font:inherit}
+header{height:76px;position:sticky;top:0;z-index:20;background:rgba(8,7,6,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font:500 30px "Cormorant Garamond";letter-spacing:9px;direction:ltr}.nav{display:flex;gap:28px;font-size:13px;color:#c9c0b4}.nav a:hover{color:var(--gold)}
+.cart-btn{background:none;color:var(--text);border:1px solid var(--line);padding:9px 14px;cursor:pointer}.count{color:var(--gold);margin-right:6px}
+.hero{min-height:72vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 7%;background:radial-gradient(circle at 25% 50%,#251b11,transparent 45%)}
+.hero h1{font:400 clamp(80px,12vw,160px)/.75 "Cormorant Garamond";letter-spacing:15px;direction:ltr;margin:15px 0}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:4px}.hero p{max-width:520px;color:var(--muted);font-size:14px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#100d08;padding:13px 24px;cursor:pointer;display:inline-block;margin-top:24px;font-size:13px}.btn.alt{background:transparent;color:var(--text)}
+.hero img{width:min(620px,100%);display:block;margin:auto;filter:drop-shadow(0 30px 35px #000)}
+section{padding:90px 7%}.section-head{text-align:center;max-width:700px;margin:0 auto 45px}.section-head h2{font:400 50px "Cormorant Garamond";margin:10px}.section-head p{color:var(--muted);font-size:14px}
+.products{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:var(--card);border:1px solid var(--line);padding:18px}.product-img{height:300px;background:#0c0a08;display:flex;align-items:center;justify-content:center;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover}.product h3{font:400 31px "Cormorant Garamond";direction:ltr;margin:18px 0 2px}.product .meta{font-size:12px;color:var(--muted)}.price{font:400 27px "Cormorant Garamond";color:var(--gold);direction:ltr;margin:12px 0}.product button{width:100%}
+.features{background:#0e0c0a;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}.feature{text-align:center;padding:35px;border:1px solid var(--line)}.feature b{font:400 28px "Cormorant Garamond";display:block;margin-bottom:7px}.feature span{color:var(--muted);font-size:12px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:none}.drawer{position:absolute;top:0;left:0;height:100%;width:min(440px,100%);background:#0d0b09;border-right:1px solid var(--line);padding:25px;overflow:auto}.overlay.open{display:block}.drawer h2{font:400 36px "Cormorant Garamond";margin-top:5px}.close{float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}.cart-item img{width:72px;height:72px;object-fit:cover}.cart-item h4{margin:0;font-size:13px}.cart-item small{color:var(--muted)}.qty button{background:none;border:1px solid var(--line);color:white;width:25px;height:25px;cursor:pointer}.drawer-total{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:flex;justify-content:space-between}.empty{color:var(--muted);padding:40px 0;text-align:center}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.checkout{background:#0e0c0a;border:1px solid var(--line);width:min(620px,100%);max-height:90vh;overflow:auto;padding:30px}.checkout h2{font:400 40px "Cormorant Garamond";margin-top:0}.form{display:grid;gap:12px}.form label{font-size:12px;color:#bcb3a7}.form input{width:100%;background:#15120f;border:1px solid var(--line);color:white;padding:12px;outline:none}.form input:focus{border-color:var(--gold)}.order-summary{background:#12100e;padding:15px;margin:18px 0;color:#c8c0b5;font-size:13px}.notice{font-size:11px;color:var(--muted);margin-top:12px}
+footer{padding:30px 7%;border-top:1px solid var(--line);text-align:center;color:#746d64;font-size:11px}
+@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero p{margin:auto}.hero img{margin-top:30px}.products{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#">NOIR</a>
+<nav class="nav"><a href="#shop">فروشگاه</a><a href="#story">درباره NOIR</a><a href="#contact">تماس</a></nav>
+<button class="cart-btn" onclick="openCart()">سبد خرید <span class="count" id="count">۰</span></button>
+</header>
+
+<main>
+<section class="hero">
+<div><div class="kicker">OFFICIAL NOIR STORE · 2026</div><h1>NOIR</h1><h2>عطرِ حضور.</h2><p>رایحه‌ای گرم، عمیق و ماندگار برای کسانی که می‌خواهند اثرشان بعد از رفتن هم باقی بماند.</p><a class="btn" href="#shop">خرید NOIR</a></div>
+<div><img src="perfume.png" alt="NOIR perfume"></div>
+</section>
+
+<section id="shop">
+<div class="section-head"><div class="kicker">THE COLLECTION</div><h2>فروشگاه NOIR</h2><p>محصولات را انتخاب کن، به سبد خرید اضافه کن و اطلاعات سفارش را در مرحله پرداخت ثبت کن.</p></div>
+<div class="products" id="products"></div>
+</section>
+
+<section id="story">
+<div class="section-head"><div class="kicker">WHY NOIR</div><h2>یک امضای شخصی</h2><p>NOIR با الهام از شب، چوب‌های تیره و گرمای کهربا ساخته شده است؛ طراحی مینیمال و رایحه‌ای که برای لحظه‌های مهم ساخته شده.</p></div>
+<div class="features"><div class="feature"><b>EXTRAIT</b><span>غلظت بالا برای رایحه‌ای عمیق</span></div><div class="feature"><b>100 ML</b><span>بطری شیشه‌ای مشکی با طراحی لوکس</span></div><div class="feature"><b>NOIR</b><span>رایحه گرم، چوبی و مرموز</span></div></div>
+</section>
+</main>
+
+<footer id="contact">© 2026 NOIR · The Art of Presence · ایمیل سفارش: order@example.com</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+<div class="drawer"><button class="close" onclick="closeCart()">×</button><h2>سبد خرید</h2><div id="cartItems"></div><div class="drawer-total"><span>مجموع</span><strong id="total">$0</strong></div><button class="btn" style="width:100%" onclick="openCheckout()">ادامه و ثبت سفارش</button></div>
+</div>
+
+<div class="modal" id="checkoutModal">
+<div class="checkout">
+<button class="close" onclick="closeCheckout()">×</button>
+<h2>ثبت سفارش NOIR</h2>
+<form class="form" id="checkoutForm">
+<label>نام و نام خانوادگی<input required name="name"></label>
+<label>شماره تماس<input required name="phone" type="tel"></label>
+<label>ایمیل<input required name="email" type="email"></label>
+<label>آدرس ارسال<input required name="address"></label>
+<div class="order-summary" id="summary"></div>
+<button class="btn" type="submit">ثبت سفارش</button>
+<div class="notice">این نسخه فروشگاهی، سبد خرید و ثبت اطلاعات سفارش را به‌صورت واقعی در مرورگر اجرا می‌کند. برای دریافت آنلاین وجه، باید درگاه پرداخت و سرور سفارش به آن متصل شود.</div>
+</form>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"NOIR SIGNATURE",size:"Extrait de Parfum · 100 ML",price:129,img:"perfume.png"},
+{id:2,name:"NOIR INTENSE",size:"Extrait de Parfum · 50 ML",price:89,img:"perfume.png"},
+{id:3,name:"NOIR TRAVEL",size:"Eau de Parfum · 30 ML",price:59,img:"perfume.png"}
+];
+let cart=JSON.parse(localStorage.getItem("noir_cart")||"[]");
+
+function money(n){return "$"+n.toFixed(2)}
+function renderProducts(){
+document.getElementById("products").innerHTML=products.map(p=>`
+<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}"></div>
+<h3>${p.name}</h3><div class="meta">${p.size}</div><div class="price">${money(p.price)}</div>
+<button class="btn" onclick="add(${p.id})">افزودن به سبد</button></article>`).join("");
+}
+function add(id){let p=cart.find(x=>x.id===id);p?p.qty++:cart.push({id,qty:1});save();openCart()}
+function save(){localStorage.setItem("noir_cart",JSON.stringify(cart));renderCart();updateCount()}
+function updateCount(){document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0).toLocaleString("fa-IR")}
+function renderCart(){
+let box=document.getElementById("cartItems");
+if(!cart.length){box.innerHTML='<div class="empty">سبد خرید شما خالی است.</div>';document.getElementById("total").textContent="$0";return}
+box.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cart-item"><img src="${p.img}"><div><h4>${p.name}</h4><small>${money(p.price)} × ${x.qty}</small><div class="qty"><button onclick="change(${x.id},-1)">−</button> ${x.qty} <button onclick="change(${x.id},1)">+</button></div></div><b>${money(p.price*x.qty)}</b></div>`}).join("");
+document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));
+}
+function change(id,d){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
+function openCart(){document.getElementById("cartOverlay").classList.add("open");renderCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
+function openCheckout(){
+if(!cart.length){alert("سبد خرید خالی است.");return}
+closeCart();let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+document.getElementById("summary").innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);return `${p.name} × ${x.qty} — ${money(p.price*x.qty)}<br>`}).join("")+"<br><strong>مجموع: "+money(total)+"</strong>";
+document.getElementById("checkoutModal").classList.add("open")
+}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
+e.preventDefault();const f=new FormData(e.target);const order={id:"NOIR-"+Date.now(),customer:Object.fromEntries(f),items:cart,total:cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0),created:new Date().toISOString()};
+localStorage.setItem("noir_last_order",JSON.stringify(order));
+alert("سفارش با موفقیت ثبت شد. شماره سفارش: "+order.id);
+cart=[];save();closeCheckout();e.target.reset();
+});
+renderProducts();save();
+</script>
+</body></html>
